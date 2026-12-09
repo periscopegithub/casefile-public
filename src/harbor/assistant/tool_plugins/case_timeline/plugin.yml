@@ -1,0 +1,6 @@
+id: harbor/tool-case-timeline
+role: tool
+version: case-timeline-v1
+card: card.js
+supported_tool_versions:
+  - case-timeline-v1

@@ -1,0 +1,6 @@
+id: harbor/tool-compare-objects
+role: tool
+version: compare-objects-v1
+card: card.js
+supported_tool_versions:
+  - compare-objects-v1

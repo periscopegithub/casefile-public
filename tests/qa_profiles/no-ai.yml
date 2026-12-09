@@ -1,0 +1,7 @@
+profile: qa-no-ai
+description: Evidence search only; the Personal AI and hosted Live AI providers are removed.
+replace:
+  - id: model-personal-chatgpt
+    disabled: true
+  - id: model-hosted-live
+    disabled: true

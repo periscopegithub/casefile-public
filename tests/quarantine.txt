@@ -1,0 +1,10 @@
+# Test quarantine: tests left out for now.
+# tests/conftest.py reads this file. Each entry is one line: a path or a pytest node id,
+# relative to the pytest rootdir (the folder that holds pyproject.toml), then
+# "  # task N: reason". For example:
+#   tests/test_objects.py  # task N: imports a module that task N deletes
+#   tests/test_objects.py::test_name  # task N: rewritten in task N
+# A path is never collected, so a module that no longer imports cannot break the run.
+# A node id is skipped with the reason "quarantined by task N"; it covers every parameter.
+# Blank lines and lines that start with "#" are ignored. Any other line stops pytest.
+# Remove an entry once its test is ported or deleted.

@@ -1,0 +1,122 @@
+{
+  "description": "Read authorized Ontograph data.",
+  "name": "read_graph",
+  "parameters": {
+    "additionalProperties": false,
+    "properties": {
+      "follow_direction": {
+        "default": false,
+        "description": "analyze_path: true follows declared link directions.",
+        "title": "Follow Direction",
+        "type": "boolean"
+      },
+      "group_index": {
+        "default": 0,
+        "description": "Required for contributions: copy the group_index that inspect_summary shows for the intended group.",
+        "maximum": 999,
+        "minimum": 0,
+        "title": "Group Index",
+        "type": "integer"
+      },
+      "max_hops": {
+        "default": 0,
+        "description": "analyze_path: 1-6 links; 0 means 4.",
+        "maximum": 99,
+        "minimum": 0,
+        "title": "Max Hops",
+        "type": "integer"
+      },
+      "measure": {
+        "default": "",
+        "maxLength": 200,
+        "title": "Measure",
+        "type": "string"
+      },
+      "object_id": {
+        "default": "",
+        "maxLength": 80,
+        "title": "Object Id",
+        "type": "string"
+      },
+      "object_ids": {
+        "default": [],
+        "description": "suggest_graph_view: 1-10 object ids to show together.",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 50,
+        "title": "Object Ids",
+        "type": "array"
+      },
+      "object_set": {
+        "default": "",
+        "description": "Required for query_objects: an object set as a JSON string, e.g. {\"kind\":\"base\",\"types\":[\"person\"],\"filters\":[{\"property\":\"age\",\"op\":\"range\",\"gte\":30}]}; kinds are base (types, q, filters, linked_to), around (of, link_type, direction, types) and union, intersect or subtract (sets).",
+        "maxLength": 4000,
+        "title": "Object Set",
+        "type": "string"
+      },
+      "offset": {
+        "default": 0,
+        "maximum": 2000,
+        "minimum": 0,
+        "title": "Offset",
+        "type": "integer"
+      },
+      "other_object_id": {
+        "default": "",
+        "description": "Required for analyze_path and compare_objects: the second object's id.",
+        "maxLength": 80,
+        "title": "Other Object Id",
+        "type": "string"
+      },
+      "other_run_id": {
+        "default": "",
+        "maxLength": 80,
+        "title": "Other Run Id",
+        "type": "string"
+      },
+      "query": {
+        "default": "",
+        "maxLength": 500,
+        "title": "Query",
+        "type": "string"
+      },
+      "run_id": {
+        "default": "",
+        "maxLength": 80,
+        "title": "Run Id",
+        "type": "string"
+      },
+      "summary_id": {
+        "default": "",
+        "maxLength": 80,
+        "title": "Summary Id",
+        "type": "string"
+      },
+      "tool": {
+        "enum": [
+          "search_evidence",
+          "inspect_object",
+          "list_summaries",
+          "inspect_summary",
+          "contributions",
+          "compare_summaries",
+          "case_timeline",
+          "query_objects",
+          "analyze_path",
+          "compare_objects",
+          "suggest_graph_view"
+        ],
+        "title": "Tool",
+        "type": "string"
+      }
+    },
+    "required": [
+      "tool"
+    ],
+    "title": "AnalyticalToolCall",
+    "type": "object"
+  },
+  "strict": false,
+  "type": "function"
+}

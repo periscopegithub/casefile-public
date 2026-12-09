@@ -1,0 +1,7 @@
+id: harbor/tool-search-evidence
+role: tool
+version: analytical-tools-v8
+card: card.js
+supported_tool_versions:
+  - analytical-tools-v8
+

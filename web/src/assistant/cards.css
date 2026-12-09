@@ -1,0 +1,61 @@
+@reference "../styles/app.css";
+
+/* Class names the backend-generated tool cards (card.js) and GenericToolCard emit. They sit in the components layer so
+   Tailwind utilities still win; the layer order is declared here too, because a bundle may load this file before app.css. */
+@layer theme, base, components, utilities;
+@layer components {
+  .assistant-tool-card {
+    @apply flex min-w-0 flex-col gap-2 text-sm text-foreground [overflow-wrap:anywhere];
+  }
+  .assistant-tool-card h4 {
+    @apply font-medium;
+  }
+  .assistant-tool-card h5 {
+    @apply text-xs font-medium text-muted-foreground;
+  }
+  .assistant-tool-card table {
+    @apply w-full table-fixed border-collapse;
+  }
+  .assistant-tool-card caption {
+    @apply pb-1 text-left text-xs text-muted-foreground;
+  }
+  .assistant-tool-card :is(th, td) {
+    @apply border border-border p-1 text-left align-top whitespace-normal [overflow-wrap:anywhere];
+  }
+  .assistant-tool-card th {
+    @apply bg-muted/40 font-medium;
+  }
+  .assistant-tool-card .secondary {
+    @apply inline-flex h-7 items-center justify-center self-start rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground hover:bg-muted disabled:pointer-events-none disabled:opacity-50;
+  }
+  .assistant-tool-card .muted {
+    @apply text-muted-foreground;
+  }
+  .assistant-tool-card .error {
+    @apply text-destructive;
+  }
+  .assistant-tool-values {
+    @apply flex flex-col gap-1;
+  }
+  .assistant-step-sources {
+    @apply m-0 flex list-none flex-col gap-2 p-0;
+  }
+  .assistant-record {
+    @apply flex flex-col gap-1 rounded-md border border-border bg-card p-2 [font-family:Georgia,'Times_New_Roman',serif] tabular-nums;
+  }
+  .assistant-record-tag {
+    @apply self-start rounded-sm bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground;
+  }
+  .property-value {
+    @apply m-0 font-mono text-xs whitespace-pre-wrap [overflow-wrap:anywhere];
+  }
+  .assistant-record .property-value {
+    @apply [font-family:inherit] tabular-nums;
+  }
+  .dataset-bindings {
+    @apply grid grid-cols-1 gap-2;
+  }
+  .dataset-bindings dd {
+    @apply m-0 mt-1;
+  }
+}

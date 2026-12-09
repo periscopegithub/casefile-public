@@ -1,0 +1,5 @@
+profile: qa-markup
+description: Default assistant plus an observer whose description contains markup.
+insert:
+  - id: qa-markup-probe
+    plugin: qa_markup_plugin:PLUGIN

@@ -1,0 +1,454 @@
+[
+  {
+    "id": "open_entity",
+    "kind": "navigate",
+    "capability": "member",
+    "views": [
+      "dashboard",
+      "entities.list",
+      "entities.detail",
+      "entities.compare",
+      "graph",
+      "review",
+      "sources",
+      "sources.detail",
+      "data",
+      "insights",
+      "hypotheses",
+      "automation",
+      "schema",
+      "admin.org",
+      "admin.users",
+      "admin.team",
+      "settings.ai"
+    ],
+    "without_view": true,
+    "params": [
+      {
+        "name": "object_id",
+        "type": "id",
+        "record": "objects",
+        "required": true,
+        "min": 1,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "open_entities",
+    "kind": "navigate",
+    "capability": "member",
+    "views": [
+      "dashboard",
+      "entities.list",
+      "entities.detail",
+      "entities.compare",
+      "graph",
+      "review",
+      "sources",
+      "sources.detail",
+      "data",
+      "insights",
+      "hypotheses",
+      "automation",
+      "schema",
+      "admin.org",
+      "admin.users",
+      "admin.team",
+      "settings.ai"
+    ],
+    "without_view": true,
+    "params": [
+      {
+        "name": "type_id",
+        "type": "id",
+        "record": "object_types",
+        "required": true,
+        "min": 1,
+        "max": 80
+      },
+      {
+        "name": "q",
+        "type": "text",
+        "record": null,
+        "required": false,
+        "min": 1,
+        "max": 200
+      }
+    ]
+  },
+  {
+    "id": "open_compare",
+    "kind": "navigate",
+    "capability": "member",
+    "views": [
+      "entities.list",
+      "entities.detail",
+      "entities.compare",
+      "graph"
+    ],
+    "without_view": false,
+    "params": [
+      {
+        "name": "object_ids",
+        "type": "ids",
+        "record": "objects",
+        "required": true,
+        "min": 2,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "id": "open_graph",
+    "kind": "navigate",
+    "capability": "member",
+    "views": [
+      "dashboard",
+      "entities.list",
+      "entities.detail",
+      "entities.compare",
+      "graph",
+      "review",
+      "sources",
+      "sources.detail",
+      "data",
+      "insights",
+      "hypotheses",
+      "automation",
+      "schema",
+      "admin.org",
+      "admin.users",
+      "admin.team",
+      "settings.ai"
+    ],
+    "without_view": true,
+    "params": [
+      {
+        "name": "object_ids",
+        "type": "ids",
+        "record": "objects",
+        "required": true,
+        "min": 1,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "id": "open_review",
+    "kind": "navigate",
+    "capability": "member",
+    "views": [
+      "dashboard",
+      "entities.list",
+      "entities.detail",
+      "entities.compare",
+      "graph",
+      "review",
+      "sources",
+      "sources.detail",
+      "data",
+      "insights",
+      "hypotheses",
+      "automation",
+      "schema",
+      "admin.org",
+      "admin.users",
+      "admin.team",
+      "settings.ai"
+    ],
+    "without_view": true,
+    "params": [
+      {
+        "name": "proposal_id",
+        "type": "id",
+        "record": "proposals",
+        "required": false,
+        "min": 1,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "open_source",
+    "kind": "navigate",
+    "capability": "member",
+    "views": [
+      "dashboard",
+      "entities.list",
+      "entities.detail",
+      "entities.compare",
+      "graph",
+      "review",
+      "sources",
+      "sources.detail",
+      "data",
+      "insights",
+      "hypotheses",
+      "automation",
+      "schema",
+      "admin.org",
+      "admin.users",
+      "admin.team",
+      "settings.ai"
+    ],
+    "without_view": true,
+    "params": [
+      {
+        "name": "evidence_id",
+        "type": "id",
+        "record": "evidence",
+        "required": true,
+        "min": 1,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "graph_expand",
+    "kind": "present",
+    "capability": "member",
+    "views": [
+      "graph"
+    ],
+    "without_view": false,
+    "params": [
+      {
+        "name": "object_id",
+        "type": "id",
+        "record": "objects",
+        "required": true,
+        "min": 1,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "graph_find_path",
+    "kind": "present",
+    "capability": "member",
+    "views": [
+      "graph"
+    ],
+    "without_view": false,
+    "params": [
+      {
+        "name": "from_id",
+        "type": "id",
+        "record": "objects",
+        "required": true,
+        "min": 1,
+        "max": 80
+      },
+      {
+        "name": "to_id",
+        "type": "id",
+        "record": "objects",
+        "required": true,
+        "min": 1,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "graph_filter_types",
+    "kind": "present",
+    "capability": "member",
+    "views": [
+      "graph"
+    ],
+    "without_view": false,
+    "params": [
+      {
+        "name": "type_ids",
+        "type": "ids",
+        "record": "object_types",
+        "required": true,
+        "min": 1,
+        "max": 20
+      }
+    ]
+  },
+  {
+    "id": "graph_select",
+    "kind": "present",
+    "capability": "member",
+    "views": [
+      "graph"
+    ],
+    "without_view": false,
+    "params": [
+      {
+        "name": "object_ids",
+        "type": "ids",
+        "record": "objects",
+        "required": true,
+        "min": 1,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "id": "propose_link",
+    "kind": "propose",
+    "capability": "team",
+    "views": [
+      "entities.detail",
+      "entities.compare",
+      "graph"
+    ],
+    "without_view": false,
+    "params": [
+      {
+        "name": "source_id",
+        "type": "id",
+        "record": "objects",
+        "required": true,
+        "min": 1,
+        "max": 80
+      },
+      {
+        "name": "target_id",
+        "type": "id",
+        "record": "objects",
+        "required": true,
+        "min": 1,
+        "max": 80
+      },
+      {
+        "name": "link_type_id",
+        "type": "id",
+        "record": "link_types",
+        "required": false,
+        "min": 1,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "propose_entity",
+    "kind": "propose",
+    "capability": "team",
+    "views": [
+      "entities.list",
+      "entities.detail",
+      "entities.compare"
+    ],
+    "without_view": false,
+    "params": [
+      {
+        "name": "type_id",
+        "type": "id",
+        "record": "object_types",
+        "required": false,
+        "min": 1,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "propose_change",
+    "kind": "propose",
+    "capability": "team",
+    "views": [
+      "entities.detail"
+    ],
+    "without_view": false,
+    "params": [
+      {
+        "name": "object_id",
+        "type": "id",
+        "record": "objects",
+        "required": true,
+        "min": 1,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "propose_retire_link",
+    "kind": "propose",
+    "capability": "team",
+    "views": [
+      "entities.detail",
+      "graph"
+    ],
+    "without_view": false,
+    "params": [
+      {
+        "name": "link_id",
+        "type": "id",
+        "record": "links",
+        "required": true,
+        "min": 1,
+        "max": 80
+      }
+    ]
+  },
+  {
+    "id": "propose_task",
+    "kind": "propose",
+    "capability": "team",
+    "views": [
+      "dashboard",
+      "entities.list",
+      "entities.detail",
+      "entities.compare",
+      "graph",
+      "review",
+      "sources",
+      "sources.detail",
+      "data",
+      "insights",
+      "hypotheses",
+      "automation",
+      "schema"
+    ],
+    "without_view": true,
+    "params": [
+      {
+        "name": "title",
+        "type": "text",
+        "record": null,
+        "required": true,
+        "min": 1,
+        "max": 120
+      }
+    ]
+  },
+  {
+    "id": "ask",
+    "kind": "ask",
+    "capability": "member",
+    "views": [
+      "dashboard",
+      "entities.list",
+      "entities.detail",
+      "entities.compare",
+      "graph",
+      "review",
+      "sources",
+      "sources.detail",
+      "data",
+      "insights",
+      "hypotheses",
+      "automation",
+      "schema",
+      "admin.org",
+      "admin.users",
+      "admin.team",
+      "settings.ai"
+    ],
+    "without_view": true,
+    "params": [
+      {
+        "name": "question",
+        "type": "text",
+        "record": null,
+        "required": true,
+        "min": 3,
+        "max": 300
+      }
+    ]
+  }
+]

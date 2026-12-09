@@ -1,0 +1,6 @@
+id: harbor/tool-suggest-graph-view
+role: tool
+version: suggest-graph-view-v1
+card: card.js
+supported_tool_versions:
+  - suggest-graph-view-v1

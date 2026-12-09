@@ -1,0 +1,32 @@
+{
+  "data_sources": [{"label": "Canary", "readers": ["T0001", "T0005", "T0006"]}],
+  "object_types": [],
+  "link_types": [],
+  "evidence": [
+    {"id": "CANARY-7f3a-E", "title": "CANARY-7f3a report", "kind": "text",
+     "content": "CANARY-7f3a: the courier met Ada Lim at the harbour.", "occurred_at": "2026-02-01",
+     "entity_ids": ["CANARY-7f3a-P"], "data_source_id": "seed-canary"}
+  ],
+  "objects": [
+    {"id": "CANARY-7f3a-P", "type_id": "person", "name": "CANARY-7f3a courier",
+     "properties": {"nationality": "CANARY-7f3a"}, "name_source_id": "seed-canary",
+     "property_sources": {"nationality": "seed-canary"}}
+  ],
+  "assertions": [
+    {"id": "CANARY-7f3a-O1-country", "object_id": "O1", "property_name": "country",
+     "value": "CANARY-7f3a", "data_source_id": "seed-canary", "source_date": "2026-02-01"}
+  ],
+  "links": [
+    {"id": "CANARY-7f3a-L", "type_id": "employed_by", "source_id": "CANARY-7f3a-P",
+     "target_id": "O1", "evidence_ids": ["CANARY-7f3a-E"], "data_source_id": "seed-canary"}
+  ],
+  "notes": [
+    {"id": "CANARY-7f3a-N", "body": "CANARY-7f3a note", "author": "cara",
+     "created_at": "2026-02-02T00:00:00+00:00", "data_source_id": "seed-canary"}
+  ],
+  "hypotheses": [
+    {"id": "CANARY-7f3a-H", "title": "CANARY-7f3a hypothesis",
+     "statement": "CANARY-7f3a courier works for Northwind", "supporting": ["CANARY-7f3a-E"],
+     "contradicting": [], "data_source_id": "seed-canary"}
+  ]
+}

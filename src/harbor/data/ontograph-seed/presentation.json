@@ -1,0 +1,148 @@
+{
+  "object_types": {
+    "person": {
+      "label": "Person",
+      "plural": "People",
+      "category": "object",
+      "color": "#3b82f6",
+      "icon": "User",
+      "columns": [
+        {"property": "name", "label": "Name", "sortable": true},
+        {"property": "nationality", "label": "Nationality", "sortable": true},
+        {"property": "dateOfBirth", "label": "Date of Birth", "sortable": false},
+        {"property": "gender", "label": "Gender", "sortable": false},
+        {"property": "idType", "label": "ID Type", "sortable": false},
+        {"property": "idNumber", "label": "ID Number", "sortable": false}
+      ],
+      "search_fields": ["name", "nationality"],
+      "display_field": "name"
+    },
+    "organization": {
+      "label": "Organization",
+      "plural": "Organizations",
+      "category": "object",
+      "color": "#f97316",
+      "icon": "Building",
+      "columns": [
+        {"property": "name", "label": "Name", "sortable": true},
+        {"property": "orgType", "label": "Type", "sortable": false},
+        {"property": "jurisdiction", "label": "Jurisdiction", "sortable": false},
+        {"property": "registrationNumber", "label": "Reg #", "sortable": false}
+      ],
+      "search_fields": ["name", "registrationNumber", "jurisdiction"],
+      "display_field": "name"
+    },
+    "vehicle": {
+      "label": "Vehicle",
+      "plural": "Vehicles",
+      "category": "object",
+      "color": "#f59e0b",
+      "icon": "Car",
+      "columns": [
+        {"property": "make", "label": "Make", "sortable": true},
+        {"property": "model", "label": "Model", "sortable": true},
+        {"property": "year", "label": "Year", "sortable": true},
+        {"property": "vin", "label": "VIN", "sortable": false},
+        {"property": "licensePlate", "label": "License Plate", "sortable": false}
+      ],
+      "search_fields": ["make", "model", "vin", "licensePlate"],
+      "display_field": "make"
+    },
+    "account": {
+      "label": "Account",
+      "plural": "Accounts",
+      "category": "object",
+      "color": "#06b6d4",
+      "icon": "Wallet",
+      "columns": [
+        {"property": "accountNumber", "label": "Account #", "sortable": true},
+        {"property": "institution", "label": "Institution", "sortable": true},
+        {"property": "accountType", "label": "Type", "sortable": false},
+        {"property": "currency", "label": "Currency", "sortable": false}
+      ],
+      "search_fields": ["accountNumber", "institution"],
+      "display_field": "accountNumber"
+    },
+    "phone": {
+      "label": "Phone",
+      "plural": "Phones",
+      "category": "object",
+      "color": "#10b981",
+      "icon": "Phone",
+      "columns": [
+        {"property": "number", "label": "Number", "sortable": true},
+        {"property": "carrier", "label": "Carrier", "sortable": false},
+        {"property": "phoneType", "label": "Type", "sortable": false}
+      ],
+      "search_fields": ["number", "carrier"],
+      "display_field": "number"
+    },
+    "address": {
+      "label": "Address",
+      "plural": "Addresses",
+      "category": "object",
+      "color": "#8b5cf6",
+      "icon": "MapPin",
+      "columns": [
+        {"property": "street", "label": "Street", "sortable": true},
+        {"property": "city", "label": "City", "sortable": true},
+        {"property": "state", "label": "State", "sortable": false},
+        {"property": "country", "label": "Country", "sortable": true},
+        {"property": "geoX", "label": "Longitude", "sortable": false},
+        {"property": "geoY", "label": "Latitude", "sortable": false}
+      ],
+      "search_fields": ["street", "city", "state", "country"],
+      "display_field": "street"
+    },
+    "case_record": {
+      "label": "Case",
+      "plural": "Cases",
+      "category": "event",
+      "color": "#ef4444",
+      "icon": "Briefcase",
+      "columns": [
+        {"property": "title", "label": "Title", "sortable": true},
+        {"property": "caseNumber", "label": "Case #", "sortable": true},
+        {"property": "status", "label": "Status", "sortable": true},
+        {"property": "openedAt", "label": "Opened", "sortable": false}
+      ],
+      "search_fields": ["title", "caseNumber", "description"],
+      "display_field": "title"
+    },
+    "text": {
+      "label": "Text",
+      "plural": "Texts",
+      "category": "document",
+      "color": "#6b7280",
+      "icon": "FileText",
+      "columns": [
+        {"property": "textDate", "label": "Text Date", "sortable": false},
+        {"property": "time", "label": "Time", "sortable": false},
+        {"property": "subject", "label": "Subject", "sortable": false},
+        {"property": "source", "label": "Source", "sortable": false},
+        {"property": "timestamp", "label": "Timestamp", "sortable": false}
+      ],
+      "search_fields": ["content", "source"],
+      "display_field": "content"
+    }
+  },
+  "link_types": {
+    "belongs_to": {"label": "BELONGS_TO"},
+    "uses": {"label": "USES"},
+    "owns": {"label": "OWNS"},
+    "authorized_on": {"label": "AUTHORIZED_ON"},
+    "resides_at": {"label": "RESIDES_AT"},
+    "associated_with": {"label": "ASSOCIATED_WITH"},
+    "employed_by": {"label": "EMPLOYED_BY"},
+    "registered_to": {"label": "REGISTERED_TO"},
+    "involved_in": {"label": "INVOLVED_IN"},
+    "suspect_in": {"label": "SUSPECT_IN"},
+    "witness_in": {"label": "WITNESS_IN"},
+    "called": {"label": "CALLED"},
+    "texted": {"label": "TEXTED"},
+    "transferred_to": {"label": "TRANSFERRED_TO"},
+    "references": {"label": "REFERENCES"},
+    "sent_by": {"label": "SENT_BY"},
+    "mentions": {"label": "MENTIONS"}
+  }
+}

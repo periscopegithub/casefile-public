@@ -1,0 +1,11 @@
+profile: qa-scripted
+description: Scripted QA provider in place of ChatGPT; compare_summaries disabled.
+replace:
+  - id: model-personal-chatgpt
+    disabled: true
+  - id: tool-compare-summaries
+    disabled: true
+insert:
+  - id: qa-scripted-provider
+    plugin: qa_scripted_provider:PLUGIN
+    after: model-personal-chatgpt

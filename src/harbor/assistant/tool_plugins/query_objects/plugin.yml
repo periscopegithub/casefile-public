@@ -1,0 +1,6 @@
+id: harbor/tool-query-objects
+role: tool
+version: query-objects-v1
+card: card.js
+supported_tool_versions:
+  - query-objects-v1

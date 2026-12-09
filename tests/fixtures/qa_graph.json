@@ -1,0 +1,77 @@
+{
+  "data_sources": ["CNB Surveillance", "ICA", "SPF"],
+  "evidence": [
+    {"id": "E1", "title": "Northwind Trading staff list", "kind": "text",
+     "content": "Ada Lim works for Northwind Trading.", "occurred_at": "2026-01-05",
+     "entity_ids": ["P1", "O1"], "data_source_id": "seed-spf"},
+    {"id": "E2", "title": "Harbour Bank account opening record", "kind": "text",
+     "content": "Ada Lim owns account 001 at Harbour Bank.", "occurred_at": "2026-01-12",
+     "entity_ids": ["P1", "A1"], "data_source_id": "seed-cnb-surveillance"},
+    {"id": "E3", "title": "Blue Line Shipping company filing", "kind": "text",
+     "content": "Ben Tan works for Blue Line Shipping; Blue Line Shipping owns account 002.",
+     "occurred_at": "2026-02-02", "entity_ids": ["P2", "O2", "A2"], "data_source_id": "seed-ica"},
+    {"id": "E4", "title": "Partnership announcement", "kind": "text",
+     "content": "Northwind Trading and Blue Line Shipping signed a partnership.",
+     "occurred_at": "2026-02-20", "entity_ids": ["O1", "O2"],
+     "data_source_id": "seed-cnb-surveillance"}
+  ],
+  "object_types": [
+    {"id": "person", "label": "Person",
+     "properties": [{"name": "nationality", "label": "Nationality", "kind": "text"}]},
+    {"id": "organization", "label": "Organization",
+     "properties": [{"name": "country", "label": "Country", "kind": "text"}]},
+    {"id": "account", "label": "Account",
+     "properties": [{"name": "number", "label": "Number", "kind": "text"},
+                    {"name": "bank", "label": "Bank", "kind": "text"},
+                    {"name": "balance_minor", "label": "Balance (minor units)", "kind": "integer"}]}
+  ],
+  "link_types": [
+    {"id": "employed_by", "label": "Employed by", "directional": true,
+     "allowed_pairs": [{"source": "person", "target": "organization"}]},
+    {"id": "owns", "label": "Owns", "directional": true,
+     "allowed_pairs": [{"source": "person", "target": "account"},
+                       {"source": "organization", "target": "account"}]},
+    {"id": "partners_with", "label": "Partners with", "directional": false,
+     "allowed_pairs": [{"source": "organization", "target": "organization"}]}
+  ],
+  "objects": [
+    {"id": "P1", "type_id": "person", "name": "Ada Lim", "properties": {"nationality": "Singaporean"},
+     "name_source_id": "seed-spf", "property_sources": {"nationality": "seed-spf"}},
+    {"id": "P2", "type_id": "person", "name": "Ben Tan", "properties": {"nationality": "Malaysian"},
+     "name_source_id": "seed-cnb-surveillance",
+     "property_sources": {"nationality": "seed-cnb-surveillance"}},
+    {"id": "P3", "type_id": "person", "name": "Chen Wei",
+     "name_source_id": "seed-cnb-surveillance"},
+    {"id": "O1", "type_id": "organization", "name": "Northwind Trading", "properties": {"country": "Singapore"},
+     "name_source_id": "seed-spf", "property_sources": {"country": "seed-spf"}},
+    {"id": "O2", "type_id": "organization", "name": "Blue Line Shipping", "properties": {"country": "Malaysia"},
+     "name_source_id": "seed-ica", "property_sources": {"country": "seed-ica"}},
+    {"id": "A1", "type_id": "account", "name": "Account 001",
+     "properties": {"number": "001", "bank": "Harbour Bank", "balance_minor": 1250000},
+     "name_source_id": "seed-cnb-surveillance",
+     "property_sources": {"number": "seed-cnb-surveillance", "bank": "seed-cnb-surveillance",
+                          "balance_minor": "seed-cnb-surveillance"}},
+    {"id": "A2", "type_id": "account", "name": "Account 002",
+     "properties": {"number": "002", "bank": "Harbour Bank", "balance_minor": 830000},
+     "name_source_id": "seed-ica",
+     "property_sources": {"number": "seed-ica", "bank": "seed-ica", "balance_minor": "seed-ica"}}
+  ],
+  "assertions": [
+    {"id": "P1-nationality-ica", "object_id": "P1", "property_name": "nationality",
+     "value": "Indonesian", "data_source_id": "seed-ica", "source_date": "2026-03-01"},
+    {"id": "P3-nationality-ica", "object_id": "P3", "property_name": "nationality",
+     "value": "Thai", "data_source_id": "seed-ica", "source_date": "2026-02-01"}
+  ],
+  "links": [
+    {"id": "L1", "type_id": "employed_by", "source_id": "P1", "target_id": "O1", "evidence_ids": ["E1"],
+     "data_source_id": "seed-spf"},
+    {"id": "L2", "type_id": "owns", "source_id": "P1", "target_id": "A1", "evidence_ids": ["E2"],
+     "data_source_id": "seed-cnb-surveillance"},
+    {"id": "L3", "type_id": "employed_by", "source_id": "P2", "target_id": "O2", "evidence_ids": ["E3"],
+     "data_source_id": "seed-ica"},
+    {"id": "L4", "type_id": "owns", "source_id": "O2", "target_id": "A2", "evidence_ids": ["E3"],
+     "data_source_id": "seed-ica"},
+    {"id": "L5", "type_id": "partners_with", "source_id": "O1", "target_id": "O2", "evidence_ids": ["E4"],
+     "data_source_id": "seed-cnb-surveillance"}
+  ]
+}

@@ -1,0 +1,6 @@
+id: harbor/tool-analyze-path
+role: tool
+version: analyze-path-v1
+card: card.js
+supported_tool_versions:
+  - analyze-path-v1

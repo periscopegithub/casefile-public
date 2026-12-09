@@ -1,0 +1,4 @@
+source_id,display_name,nationality,metadata,operator_note
+001,Mira Tan,TW,"{""clearance"": {""active"": false, ""checks"": 1}, ""aliases"": [], ""remark"": """"}",Synthetic revised roster; not independent corroboration
+002,Jonas Lee,TW,"{""clearance"": {""active"": true, ""checks"": 2}, ""aliases"": [""JL""]}",Synthetic roster only
+004,Elena Wu,SG,{},Synthetic new row

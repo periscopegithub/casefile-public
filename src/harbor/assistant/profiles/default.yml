@@ -1,0 +1,59 @@
+# Ontograph assistant, default profile. It reproduces the accepted Ontograph co-pilot
+# behaviour (prompt ontograph-copilot-v1). Deployments change it with a patch file named by
+# HARBOR_ASSISTANT_PROFILE_PATCH and an optional overlay named by
+# HARBOR_ASSISTANT_PROFILE_OVERLAY. A patch can replace a row's config, disable a
+# non-mandatory row or insert new rows. Mandatory policy rows cannot be disabled,
+# reconfigured or moved.
+profile: default
+description: Read-only Ontograph co-pilot with server-validated citations and next steps.
+plugins:
+  - id: assistant-core
+    plugin: harbor/assistant-core
+  - id: policy-tool-bounds
+    plugin: harbor/policy-tool-bounds
+  - id: policy-tool-scope
+    plugin: harbor/policy-tool-scope
+  - id: policy-reference-handles
+    plugin: harbor/policy-reference-handles
+  - id: policy-answer-validation
+    plugin: harbor/policy-answer-validation
+  - id: policy-next-steps
+    plugin: harbor/policy-next-steps
+  - id: model-evidence-search
+    plugin: harbor/model-evidence-search
+  - id: model-hosted-live
+    plugin: harbor/model-hosted-live
+  - id: model-personal-chatgpt
+    plugin: harbor/model-personal-chatgpt
+  - id: tool-search-evidence
+    plugin: harbor/tool-search-evidence
+  - id: tool-inspect-object
+    plugin: harbor/tool-inspect-object
+  - id: tool-list-summaries
+    plugin: harbor/tool-list-summaries
+  - id: tool-inspect-summary
+    plugin: harbor/tool-inspect-summary
+  - id: tool-contributions
+    plugin: harbor/tool-contributions
+  - id: tool-compare-summaries
+    plugin: harbor/tool-compare-summaries
+  - id: tool-case-timeline
+    plugin: harbor.assistant.tool_plugins.case_timeline.tool:PLUGIN
+  - id: tool-query-objects
+    plugin: harbor.assistant.tool_plugins.query_objects.tool:PLUGIN
+  - id: tool-analyze-path
+    plugin: harbor.assistant.tool_plugins.analyze_path.tool:PLUGIN
+  - id: tool-compare-objects
+    plugin: harbor.assistant.tool_plugins.compare_objects.tool:PLUGIN
+  - id: tool-suggest-graph-view
+    plugin: harbor.assistant.tool_plugins.suggest_graph_view.tool:PLUGIN
+  - id: context-pinned-runs
+    plugin: harbor/context-pinned-runs
+  - id: context-conversation-history
+    plugin: harbor/context-conversation-history
+    config:
+      turns: 100
+  - id: context-current-view
+    plugin: harbor/context-current-view
+  - id: analytical-loop
+    plugin: harbor/analytical-loop
